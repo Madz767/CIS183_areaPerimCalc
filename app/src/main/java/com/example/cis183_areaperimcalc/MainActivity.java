@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity
     //circumference = radius
 
     //triangle
-    //area = base and height
+    //area = base * one-half height
     //perimeter = side a, side b, and side c
 
 
@@ -45,6 +45,15 @@ public class MainActivity extends AppCompatActivity
     EditText et_j_radius;
     TextView tv_j_circleAreaPerim;
     ConstraintLayout cons_j_Circle;
+
+    //For Square Container
+    ConstraintLayout cons_j_triangle;
+    EditText et_j_base;
+    EditText et_j_height;
+    EditText et_j_sideA;
+    EditText et_j_sideB;
+    EditText et_j_sideC;
+    TextView tv_j_AreaPerimTriangle;
 
 
     @Override
@@ -78,7 +87,14 @@ public class MainActivity extends AppCompatActivity
         tv_j_circleAreaPerim = findViewById(R.id.tv_v_circleAreaPerim);
         cons_j_Circle = findViewById(R.id.cont_v_circle);
 
-
+        //Triangle
+        cons_j_triangle = findViewById(R.id.cont_v_triangle);
+        et_j_base = findViewById(R.id.et_v_triangleBase);
+        et_j_height = findViewById(R.id.et_v_triangleHeight);
+        et_j_sideA = findViewById(R.id.et_v_sideA);
+        et_j_sideB = findViewById(R.id.et_v_sideB);
+        et_j_sideC = findViewById(R.id.et_v_sideC);
+        tv_j_AreaPerimTriangle = findViewById(R.id.tv_v_AreaPerimTriangle);
 
 
 
@@ -96,6 +112,7 @@ public class MainActivity extends AppCompatActivity
         setupSpinnerChangeListener();
         textChangeListenerSquareRect();
         textChangeListenerRadius();
+        textChangeListenerPyramid();
     }
 
     public void setupSpinnerChangeListener()
@@ -111,6 +128,7 @@ public class MainActivity extends AppCompatActivity
 
                     //no showing for circle and triangle
                     hideConstraintView(cons_j_Circle);
+                    hideConstraintView(cons_j_triangle);
                     cons_j_squareRectangle.setVisibility(View.VISIBLE);
 
                 }
@@ -120,6 +138,7 @@ public class MainActivity extends AppCompatActivity
 
                     //no showing for circle and triangle
                     hideConstraintView(cons_j_Circle);
+                    hideConstraintView(cons_j_triangle);
                     cons_j_squareRectangle.setVisibility(View.VISIBLE);
                 }
                 else if(position ==2)
@@ -129,11 +148,12 @@ public class MainActivity extends AppCompatActivity
                     //no showing for square or triangle
 
                     hideConstraintView(cons_j_squareRectangle);
+                    hideConstraintView(cons_j_triangle);
                 }
                 else if(position == 3)
                 {
                     //triangle
-
+                    cons_j_triangle.setVisibility(view.VISIBLE);
                     hideConstraintView(cons_j_squareRectangle);
                     hideConstraintView(cons_j_Circle);
 
@@ -225,7 +245,96 @@ public class MainActivity extends AppCompatActivity
             }
         });
     }
+    public void textChangeListenerPyramid()
+    {
+        et_j_base.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
 
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                setAreaPerimeterTriangle(et_j_base.getText().toString(), et_j_height.getText().toString(), et_j_sideA.getText().toString(), et_j_sideB.getText().toString(),et_j_sideC.getText().toString());
+            }
+
+        });
+        et_j_height.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                setAreaPerimeterTriangle(et_j_base.getText().toString(), et_j_height.getText().toString(), et_j_sideA.getText().toString(), et_j_sideB.getText().toString(),et_j_sideC.getText().toString());
+            }
+        });
+        et_j_sideA.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                setAreaPerimeterTriangle(et_j_base.getText().toString(), et_j_height.getText().toString(), et_j_sideA.getText().toString(), et_j_sideB.getText().toString(),et_j_sideC.getText().toString());
+            }
+        });
+        et_j_sideB.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                setAreaPerimeterTriangle(et_j_base.getText().toString(), et_j_height.getText().toString(), et_j_sideA.getText().toString(), et_j_sideB.getText().toString(),et_j_sideC.getText().toString());
+            }
+        });
+        et_j_sideC.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count)
+            {
+                setAreaPerimeterTriangle(et_j_base.getText().toString(), et_j_height.getText().toString(), et_j_sideA.getText().toString(), et_j_sideB.getText().toString(),et_j_sideC.getText().toString());
+            }
+        });
+
+    }
     public void setAreaAndPerimeterSquareRect(String lengthS, String widthS)
     {
         if(lengthS.isEmpty() || widthS.isEmpty())
@@ -257,6 +366,25 @@ public class MainActivity extends AppCompatActivity
         double perimeter = 2 * pi * radius;
 
         tv_j_circleAreaPerim.setText("Area = " + area + "\n Perimeter = " + perimeter);
+
+    }
+    public void setAreaPerimeterTriangle(String baseS, String heightS, String sideAS, String sideBS, String sideCS)
+    {
+        if(baseS.isEmpty() || heightS.isEmpty() || sideAS.isEmpty() || sideBS.isEmpty() || sideCS.isEmpty())
+        {
+            return;
+        }
+
+        double base = Double.parseDouble(baseS);
+        double height = Double.parseDouble(heightS);
+        double sideA = Double.parseDouble(sideAS);
+        double sideB = Double.parseDouble(sideBS);
+        double sideC = Double.parseDouble(sideCS);
+
+        double area = base * (height/2);
+        double perimeter = sideA+sideB+sideC;
+
+        tv_j_AreaPerimTriangle.setText("Area = " + area + "\n Perimeter = " + perimeter);
 
     }
 }
